@@ -128,6 +128,7 @@ Every comparison pairs Europe PMC citations, commercial licensing, published ben
 - **Live ClinicalTrials.gov NCT & AI Attribution Verifier:** https://newscience.ac/verify (`GET https://newscience.ac/api/v1/verify-trial?q=NCT05938920`)
 - **Terminated & Stopped Clinical Trials Postmortem Registry (108 trials):** https://newscience.ac/terminated (`GET https://newscience.ac/api/v1/terminated`)
 - **Companion Dataset (141 AI-Linked Drugs in Human Trials, Zenodo DOI `10.5281/zenodo.25650586`):** https://github.com/founden-bot/ai-designed-drugs-clinical-evidence
+- **Posted Human Outcomes & Drug Modality SAE Benchmarks (414 Trials, 326 FDA Approvals):** https://doi.org/10.5281/zenodo.25657711 (live scoreboard: https://newscience.ac/outcomes)
 - **Automated Trial Alerts, Full 731-Program Dossiers & Institutional Feed:** https://newscience.ac/pricing
 
 ## Cite
