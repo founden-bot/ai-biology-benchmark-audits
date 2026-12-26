@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this benchmark audit dataset, please cite it as below."
+title: "Independent Third-Party Peer-Reviewed AI Biology Benchmark Audits (2018-2026)"
+type: dataset
+version: 1.0.0
+date-released: 2026-12-26
+doi: 10.5281/zenodo.25651928
+license: CC-BY-4.0
+url: "https://newscience.ac/audits"
+authors:
+  - name: "NewScience"
+keywords:
+  - AI biology benchmarks
+  - AlphaFold 3
+  - Boltz-2
+  - single-cell foundation models
+  - PoseBusters
+  - CASP16
+  - FoldBench
+  - computational biology
