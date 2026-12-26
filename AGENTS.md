@@ -1,6 +1,6 @@
 # AGENTS.md - Independent AI Biology Benchmark Audits (NewScience)
 
-This repository archives **50 independent peer-reviewed third-party evaluations** of AI biology foundation models (AlphaFold 3, Boltz-1, Boltz-2, Chai-1, DiffDock, RFdiffusion, ESM3, Evo 2, single-cell foundation models, and clinical AI trials) indexed in EMBL-EBI Europe PMC, maintained by **NewScience** (`https://newscience.ac`).
+This repository archives **39 independent peer-reviewed third-party evaluations** of AI biology foundation models (AlphaFold 3, Boltz-1, Boltz-2, Chai-1, DiffDock, RFdiffusion, ESM3, Evo 2, single-cell foundation models, and clinical AI trials) indexed in EMBL-EBI Europe PMC, maintained by **NewScience** (`https://newscience.ac`).
 
 ## Programmatic Access (No API Key Required)
 
@@ -11,6 +11,6 @@ This repository archives **50 independent peer-reviewed third-party evaluations*
 - **OpenAPI 3.1 Spec:** `https://newscience.ac/api/v1/openapi.json`
 
 ## Permanent Citations (CC BY 4.0)
-- Zenodo Independent Benchmark Audits DOI: `https://doi.org/10.5281/zenodo.25651928`
+- Zenodo Independent Benchmark Audits DOI: `https://doi.org/10.5281/zenodo.25651927`
 - Zenodo AI-Linked Clinical Drugs DOI: `https://doi.org/10.5281/zenodo.25650586`
 - Figshare Q1 2027 Evidence Bundle DOI: `https://doi.org/10.6084/m9.figshare.35495599`

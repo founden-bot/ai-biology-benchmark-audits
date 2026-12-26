@@ -1,20 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this benchmark audit dataset, please cite it as below."
-title: "Independent Third-Party Peer-Reviewed AI Biology Benchmark Audits (2018-2026)"
+message: "If you use this dataset, please cite it as below."
+title: "Independent Tests of AI Models for Biology and Medicine: Peer-Reviewed Studies, 2018 to 2026"
 type: dataset
-version: 1.0.0
+version: 2.0.0
 date-released: 2026-12-26
-doi: 10.5281/zenodo.25651928
+doi: 10.5281/zenodo.25651927
 license: CC-BY-4.0
 url: "https://newscience.ac/audits"
+repository-code: "https://github.com/founden-bot/ai-designed-drugs-clinical-evidence"
 authors:
   - name: "NewScience"
 keywords:
-  - AI biology benchmarks
+  - AI biology
+  - computational biology
+  - protein structure prediction
   - AlphaFold 3
-  - Boltz-2
-  - single-cell foundation models
   - PoseBusters
   - CASP16
-  - FoldBench
-  - computational biology
+  - biomedical benchmarks
+  - reproducible research

@@ -1,8 +1,8 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "NewScience Independent AI Biology Benchmark Audits (50 Europe PMC Studies)",
-  "description": "50 independent peer-reviewed benchmark audits of AI biology foundation models (AlphaFold 3, Boltz-1, Boltz-2, Chai-1, DiffDock, RFdiffusion, ESM3, Evo 2, single-cell foundation models, and prospective clinical AI RCTs) with 50/50 Europe PMC PMID/DOI verifier.",
+  "name": "NewScience Independent AI Biology Benchmark Audits (39 Europe PMC Studies)",
+  "description": "39 independent peer-reviewed benchmark audits of AI biology foundation models (AlphaFold 3, Boltz-1, Boltz-2, Chai-1, DiffDock, RFdiffusion, ESM3, Evo 2, single-cell foundation models, and prospective clinical AI RCTs) with 50/39 Europe PMC PMID/DOI verifier.",
   "url": "https://newscience.ac/audits",
   "codeRepository": "https://github.com/founden-bot/ai-biology-benchmark-audits",
   "license": "https://spdx.org/licenses/CC-BY-4.0",
@@ -19,7 +19,7 @@
     }
   ],
   "identifier": [
-    "https://doi.org/10.5281/zenodo.25651928",
+    "https://doi.org/10.5281/zenodo.25651927",
     "https://bio.tools/newscience"
   ]
 }

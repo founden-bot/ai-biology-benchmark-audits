@@ -1,136 +1,74 @@
-# Independent AI Biology Benchmark Audits (2018-2026)
+# Independent Tests of AI Models for Biology and Medicine: Peer-Reviewed Studies, 2018 to 2026
 
-[![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25651928-blue)](https://doi.org/10.5281/zenodo.25651928) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![bio.tools](https://img.shields.io/badge/bio.tools-newscience-green)](https://bio.tools/newscience) [![Glama MCP](https://img.shields.io/badge/Glama-MCP%20Connector-0F5132)](https://glama.ai/mcp/connectors/ac.newscience/clinical-evidence)
+39 peer-reviewed studies in which others than the makers tested AI models for biology and medicine. Each row has the study's PubMed ID, DOI, journal and year, which models of our list it tested, and what came out, only as far as the abstract of the paper says it.
 
-**50 independent, third-party peer-reviewed evaluations** of AI biology foundation models (AlphaFold 3, Boltz-1, Boltz-2, Chai-1, Protenix, DiffDock, RoseTTAFold All-Atom, scGPT, Geneformer, Med-PaLM 2, AMIE, Flamingo-CXR, BiomedGPT, and clinical imaging systems), plus **40 canonical head-to-head model comparison tables**.
+## Version 2.0.0 corrects version 1.0.0
 
-Every audit record carries a verified EMBL-EBI Europe PMC `PMID`, `DOI`, publication year, journal, and key empirical finding outside the original model authors' test sets. Maintained daily by [NewScience](https://newscience.ac/audits).
+Please use this version. Version 1.0.0 listed 50 entries. On December 26, 2026 we compared every summary with the abstract of its paper and found that:
 
-## Reproduce & Verify Live Against EMBL-EBI Europe PMC
+- summaries said more than the abstracts do, and one (DeepSeek, `10.1038/s41591-025-03727-2`) said the opposite. All of them are rewritten.
+- studies were listed under models they had not tested, some of them older than the model. A model is named now only where the study tested it.
+- 11 entries were not outside tests and are gone: five reporting guidelines or tools (CONSORT-AI, SPIRIT-AI, DECIDE-AI, TRIPOD+AI, PROBAST), three opinion pieces, two studies by a model's own makers (Flamingo-CXR, ArteraAI) and one paper without an abstract to check against.
 
-Zero external packages required (Python 3.9+ standard library only):
+The summaries were written by AI and compared with the abstracts by AI. Where it matters, read the paper.
 
-```bash
-python3 verify_audits.py
-```
-
-Live JSON API (no API key needed):
+## Check it yourself (Python 3.9+, standard library only)
 
 ```bash
-curl -s https://newscience.ac/api/v1/audits | head -c 500
+python3 verify_audits.py --summary   # counts by year and model, offline
+python3 verify_audits.py             # every PubMed ID and DOI against Europe PMC
 ```
 
-## All 50 Independent Third-Party Peer-Reviewed Audits
+## The studies
 
-| Year | Benchmark Audit | Models Evaluated | Journal | Primary Record |
-|---|---|---|---|---|
-| 2024 | PoseBusters Physical Validity & Generalization Audit | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Boltz-1', 'slug': 'boltz-1', 'url': 'https://newscience.ac/methods/boltz-1'}, {'label': 'DiffDock', 'slug': 'diffdock', 'url': 'https://newscience.ac/methods/diffdock'}] | Chem Sci | [PMID:38425520](https://europepmc.org/article/MED/38425520) |
-| 2026 | CASP16 Blind Protein Complex Assessment | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Boltz-1', 'slug': 'boltz-1', 'url': 'https://newscience.ac/methods/boltz-1'}] | Proteins | [PMID:41170922](https://europepmc.org/article/MED/41170922) |
-| 2026 | CASP16 Blind Nucleic Acid Structure Assessment | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}] | Proteins | [PMID:41165252](https://europepmc.org/article/MED/41165252) |
-| 2025 | FoldBench All-Atom Co-Folding Comparative Benchmark | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Boltz-1', 'slug': 'boltz-1', 'url': 'https://newscience.ac/methods/boltz-1'}, {'label': 'Chai-1', 'slug': 'chai-1', 'url': 'https://newscience.ac/methods/chai-1'}, {'label': 'Protenix', 'slug': 'protenix', 'url': 'https://newscience.ac/methods/protenix'}] | Nat Commun | [PMID:41345395](https://europepmc.org/article/MED/41345395) |
-| 2026 | Boltz-2 Independent Structure & Binding Affinity Evaluation | [{'label': 'Boltz-2', 'slug': 'boltz-2', 'url': 'https://newscience.ac/methods/boltz-2'}] | J Chem Theory Comput | [PMID:42579383](https://europepmc.org/article/MED/42579383) |
-| 2026 | Boltz-2 Virtual Screening Hit Classification Audit | [{'label': 'Boltz-2', 'slug': 'boltz-2', 'url': 'https://newscience.ac/methods/boltz-2'}] | J Chem Inf Model | [PMID:41592323](https://europepmc.org/article/MED/41592323) |
-| 2026 | PROTAC & Molecular Glue Ternary Complex Comparative Audit | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Boltz-2', 'slug': 'boltz-2', 'url': 'https://newscience.ac/methods/boltz-2'}] | Arch Pharm (Weinheim) | [PMID:41831109](https://europepmc.org/article/MED/41831109) |
-| 2024 | AlphaFold 3 Protein-Protein Binding Free Energy Audit | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}] | J Chem Inf Model | [PMID:39116039](https://europepmc.org/article/MED/39116039) |
-| 2026 | OpenCRISPR-1 Independent Human & Prime Editing Validation | [{'label': 'OpenCRISPR-1', 'slug': 'opencrispr-1', 'url': 'https://newscience.ac/methods/opencrispr-1'}] | Genome Med | [PMID:42192532](https://europepmc.org/article/MED/42192532) |
-| 2025 | Perturbation Prediction vs. Simple Linear Baselines (scFM Reality Check) | [{'label': 'scGPT', 'slug': 'scgpt', 'url': 'https://newscience.ac/methods/scgpt'}, {'label': 'Geneformer', 'slug': 'geneformer', 'url': 'https://newscience.ac/methods/geneformer'}] | Nat Methods | [PMID:40759747](https://europepmc.org/article/MED/40759747) |
-| 2025 | Zero-Shot Evaluation of Single-Cell Foundation Models | [{'label': 'Geneformer', 'slug': 'geneformer', 'url': 'https://newscience.ac/methods/geneformer'}, {'label': 'scGPT', 'slug': 'scgpt', 'url': 'https://newscience.ac/methods/scgpt'}] | Genome Biol | [PMID:40251685](https://europepmc.org/article/MED/40251685) |
-| 2026 | Pretraining Dataset Size & Diversity Audit for Single-Cell FMs | [{'label': 'scGPT', 'slug': 'scgpt', 'url': 'https://newscience.ac/methods/scgpt'}, {'label': 'Cell2Sentence', 'slug': 'cell2sentence', 'url': 'https://newscience.ac/methods/cell2sentence'}] | Nat Methods | [PMID:42265208](https://europepmc.org/article/MED/42265208) |
-| 2025 | BindCraft Independent Wet-Lab Therapeutic Peptide Benchmark | [{'label': 'BindCraft', 'slug': 'bindcraft', 'url': 'https://newscience.ac/methods/bindcraft'}] | ACS Chem Biol | [PMID:41251237](https://europepmc.org/article/MED/41251237) |
-| 2024 | AlphaMissense Protein-Group & Structural Context Calibration Audit | [{'label': 'AlphaMissense', 'slug': 'alphamissense', 'url': 'https://newscience.ac/methods/alphamissense'}] | Sci Data | [PMID:38744964](https://europepmc.org/article/MED/38744964) |
-| 2024 | AlphaMissense Common-Disease Rare Variant Association Audit (vs. 43 Tools) | [{'label': 'AlphaMissense', 'slug': 'alphamissense', 'url': 'https://newscience.ac/methods/alphamissense'}] | Eur J Hum Genet | [PMID:39097650](https://europepmc.org/article/MED/39097650) |
-| 2024 | Voltage-Gated Ion Channel Cryo-EM Conformation Audit (AF2, RoseTTAFold, ESMFold) | [{'label': 'AlphaFold 2', 'slug': 'alphafold-2', 'url': 'https://newscience.ac/methods/alphafold-2'}, {'label': 'RoseTTAFold', 'slug': 'rosettafold', 'url': 'https://newscience.ac/methods/rosettafold'}, {'label': 'ESMFold', 'slug': 'esmfold', 'url': 'https://newscience.ac/methods/esmfold'}] | Channels (Austin) | [PMID:38445990](https://europepmc.org/article/MED/38445990) |
-| 2024 | ArteraAI Digital Pathology Independent Phase 3 External Validation (NRG/RTOG 9902) | [{'label': 'ArteraAI Prostate', 'slug': 'artera-ai-prostate', 'url': 'https://newscience.ac/methods/artera-ai-prostate'}] | Eur Urol Oncol | [PMID:38302323](https://europepmc.org/article/MED/38302323) |
-| 2025 | Co-Folding Physics & Memorization Adversarial Audit (AlphaFold 3, RoseTTAFold All-Atom) | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'RoseTTAFold All-Atom', 'slug': 'rosettafold-all-atom', 'url': 'https://newscience.ac/methods/rosettafold-all-atom'}] | Nat Commun | [PMID:41053181](https://europepmc.org/article/MED/41053181) |
-| 2026 | SAbDab2-Bench & Ab-FoldBench Antibody-Antigen Co-Folding Audit (200 Complexes) | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Protenix', 'slug': 'protenix', 'url': 'https://newscience.ac/methods/protenix'}, {'label': 'ESMFold', 'slug': 'esmfold', 'url': 'https://newscience.ac/methods/esmfold'}] | mAbs | [PMID:43018143](https://europepmc.org/article/MED/43018143) |
-| 2026 | Independent Non-Redundant RNA Structure & Complex Benchmark (10 Deep-Learning Methods) | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Boltz-1', 'slug': 'boltz-1', 'url': 'https://newscience.ac/methods/boltz-1'}] | Nucleic Acids Res | [PMID:42635124](https://europepmc.org/article/MED/42635124) |
-| 2023 | Personal Genome Transcriptome Variation Audit (Enformer & Cis-Regulatory Deep Learning) | [{'label': 'Enformer', 'slug': 'enformer', 'url': 'https://newscience.ac/methods/enformer'}] | Nat Genet | [PMID:38036790](https://europepmc.org/article/MED/38036790) |
-| 2023 | Companion Personal Gene Expression Directionality Benchmark (Enformer, Basenji2) | [{'label': 'Enformer', 'slug': 'enformer', 'url': 'https://newscience.ac/methods/enformer'}] | Nat Genet | [PMID:38036778](https://europepmc.org/article/MED/38036778) |
-| 2021 | Hospital External Validation of Widely Deployed Proprietary Clinical AI (Epic Sepsis Model, N=38,455) | [{'label': 'Mayo AI-ECG', 'slug': 'mayo-ai-ecg-cnn', 'url': 'https://newscience.ac/methods/mayo-ai-ecg-cnn'}, {'label': 'ArteraAI Prostate', 'slug': 'artera-ai-prostate', 'url': 'https://newscience.ac/methods/artera-ai-prostate'}] | JAMA Intern Med | [PMID:34152373](https://europepmc.org/article/MED/34152373) |
-| 2024 | Physician + LLM Diagnostic Reasoning Randomized Clinical Trial (NCT06157944, 50 Physicians) | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'AMIE', 'slug': 'amie-google-ddx', 'url': 'https://newscience.ac/methods/amie-google-ddx'}] | JAMA Netw Open | [PMID:39466245](https://europepmc.org/article/MED/39466245) |
-| 2025 | Physician + LLM Clinical Management Reasoning Randomized Controlled Trial (NCT06208423, 92 Physicians) | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'AMIE', 'slug': 'amie-google-ddx', 'url': 'https://newscience.ac/methods/amie-google-ddx'}] | Nat Med | [PMID:39910272](https://europepmc.org/article/MED/39910272) |
-| 2023 | MASAI Population-Based Randomized Trial of AI-Supported Mammography Screening (NCT04838756, N=80,033) | [{'label': 'MASAI Mammography AI', 'slug': 'masai-mammography-ai', 'url': 'https://newscience.ac/methods/masai-mammography-ai'}] | Lancet Oncol | [PMID:37541274](https://europepmc.org/article/MED/37541274) |
-| 2025 | PRAIM Nationwide Real-World Implementation of Mammography AI in Germany (N=463,094 Women) | [{'label': 'MASAI Mammography AI', 'slug': 'masai-mammography-ai', 'url': 'https://newscience.ac/methods/masai-mammography-ai'}] | Nat Med | [PMID:39775040](https://europepmc.org/article/MED/39775040) |
-| 2026 | Runs N' Poses Protein-Ligand Co-Folding Generalization Benchmark (2,600 Post-Cutoff Complexes) | [{'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}, {'label': 'Boltz-1', 'slug': 'boltz-1', 'url': 'https://newscience.ac/methods/boltz-1'}, {'label': 'Chai-1', 'slug': 'chai-1', 'url': 'https://newscience.ac/methods/chai-1'}, {'label': 'Protenix', 'slug': 'protenix', 'url': 'https://newscience.ac/methods/protenix'}] | Nat Struct Mol Biol | [PMID:42103936](https://europepmc.org/article/MED/42103936) |
-| 2024 | Demographic Bias Audit of Computational Pathology Whole-Slide Models (TCGA & EBRAINS) | [{'label': 'UNI', 'slug': 'uni-pathology', 'url': 'https://newscience.ac/methods/uni-pathology'}, {'label': 'Virchow', 'slug': 'virchow', 'url': 'https://newscience.ac/methods/virchow'}, {'label': 'Paige Prostate', 'slug': 'paige-prostate-mil', 'url': 'https://newscience.ac/methods/paige-prostate-mil'}] | Nat Med | [PMID:38641744](https://europepmc.org/article/MED/38641744) |
-| 2021 | Hospital Site-Specific Digital Histology Shortcut Audit Across 3,000+ TCGA Patients | [{'label': 'Prov-GigaPath', 'slug': 'prov-gigapath', 'url': 'https://newscience.ac/methods/prov-gigapath'}, {'label': 'UNI', 'slug': 'uni-pathology', 'url': 'https://newscience.ac/methods/uni-pathology'}, {'label': 'ArteraAI Prostate', 'slug': 'artera-ai-prostate', 'url': 'https://newscience.ac/methods/artera-ai-prostate'}] | Nat Commun | [PMID:34285218](https://europepmc.org/article/MED/34285218) |
-| 2025 | Medical LLM Data-Poisoning Vulnerability & Benchmark Blindness Audit (The Pile Simulation) | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'AMIE', 'slug': 'amie-google-ddx', 'url': 'https://newscience.ac/methods/amie-google-ddx'}] | Nat Med | [PMID:39779928](https://europepmc.org/article/MED/39779928) |
-| 2025 | Flamingo-CXR Board-Certified Radiologist Clinical Utility & Error Audit (ICU vs. Outpatient) | [{'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}] | Nat Med | [PMID:39511432](https://europepmc.org/article/MED/39511432) |
-| 2021 | FDA-Cleared Medical AI Device Clinical Evaluation Audit (130 Regulatory Clearances) | [{'label': 'Viz LVO', 'slug': 'viz-ai-lvo-cnn', 'url': 'https://newscience.ac/methods/viz-ai-lvo-cnn'}, {'label': 'MASAI Mammography AI', 'slug': 'masai-mammography-ai', 'url': 'https://newscience.ac/methods/masai-mammography-ai'}, {'label': 'Caption Guidance AI', 'slug': 'caption-guidance-echo-ai', 'url': 'https://newscience.ac/methods/caption-guidance-echo-ai'}] | Nat Med | [PMID:33820998](https://europepmc.org/article/MED/33820998) |
-| 2024 | Autonomous Clinical Decision-Making Stress Test of Medical LLMs (2,400 Hospital Cases) | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'AMIE', 'slug': 'amie-google-ddx', 'url': 'https://newscience.ac/methods/amie-google-ddx'}] | Nat Med | [PMID:38965432](https://europepmc.org/article/MED/38965432) |
-| 2025 | Independent Clinical Decision-Making Audit of DeepSeek & Reasoning LLMs | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'AMIE', 'slug': 'amie-google-ddx', 'url': 'https://newscience.ac/methods/amie-google-ddx'}] | Nat Med | [PMID:40267970](https://europepmc.org/article/MED/40267970) |
-| 2019 | Population Healthcare Risk-Algorithm Label-Bias Audit (49,618 Patients) | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'BiomedGPT', 'slug': 'biomedgpt', 'url': 'https://newscience.ac/methods/biomedgpt'}] | Science | [PMID:31649194](https://europepmc.org/article/MED/31649194) |
-| 2021 | Chest Radiograph Deep-Learning Underdiagnosis Bias Audit (>700,000 Scans) | [{'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}, {'label': 'BiomedCLIP', 'slug': 'biomedclip', 'url': 'https://newscience.ac/methods/biomedclip'}] | Nat Med | [PMID:34893776](https://europepmc.org/article/MED/34893776) |
-| 2023 | CASP15 Blind Community Protein-Ligand Complex Assessment | [{'label': 'DiffDock', 'slug': 'diffdock', 'url': 'https://newscience.ac/methods/diffdock'}, {'label': 'AlphaFold 3', 'slug': 'alphafold-3', 'url': 'https://newscience.ac/methods/alphafold-3'}] | Proteins | [PMID:37795762](https://europepmc.org/article/MED/37795762) |
-| 2020 | Hidden Stratification & Chest-Tube Shortcut Audit in Medical Imaging AI | [{'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}, {'label': 'BiomedCLIP', 'slug': 'biomedclip', 'url': 'https://newscience.ac/methods/biomedclip'}] | Proc ACM Conf Health Inference Learn | [PMID:33196064](https://europepmc.org/article/MED/33196064) |
-| 2020 | BMJ Living Systematic Appraisal of 232+ COVID-19 Clinical AI & Prognostic Models | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'BiomedGPT', 'slug': 'biomedgpt', 'url': 'https://newscience.ac/methods/biomedgpt'}] | BMJ | [PMID:32265220](https://europepmc.org/article/MED/32265220) |
-| 2021 | Post-Hoc Explainable AI (XAI) Clinical Reliability Critique (Saliency & Attribution Audit) | [{'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}, {'label': 'BiomedCLIP', 'slug': 'biomedclip', 'url': 'https://newscience.ac/methods/biomedclip'}] | Lancet Digit Health | [PMID:34711379](https://europepmc.org/article/MED/34711379) |
-| 2021 | NEJM Clinical Dataset Shift & Real-World Hospital Degradation Analysis | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'Viz LVO', 'slug': 'viz-ai-lvo-cnn', 'url': 'https://newscience.ac/methods/viz-ai-lvo-cnn'}] | N Engl J Med | [PMID:34260843](https://europepmc.org/article/MED/34260843) |
-| 2020 | BMJ Systematic Review of Deep Learning vs. Clinicians (81 Studies, Only 2 RCTs) | [{'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}, {'label': 'Viz LVO', 'slug': 'viz-ai-lvo-cnn', 'url': 'https://newscience.ac/methods/viz-ai-lvo-cnn'}] | BMJ | [PMID:32213531](https://europepmc.org/article/MED/32213531) |
-| 2024 | TRIPOD+AI International Reporting & Validation Standard for Clinical AI Models | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'BiomedGPT', 'slug': 'biomedgpt', 'url': 'https://newscience.ac/methods/biomedgpt'}] | BMJ | [PMID:38626948](https://europepmc.org/article/MED/38626948) |
-| 2020 | CONSORT-AI International Extension for Randomized Clinical Trials of AI Interventions | [{'label': 'Viz LVO', 'slug': 'viz-ai-lvo-cnn', 'url': 'https://newscience.ac/methods/viz-ai-lvo-cnn'}, {'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}] | Nat Med | [PMID:32908283](https://europepmc.org/article/MED/32908283) |
-| 2020 | SPIRIT-AI International Protocol Standard for Clinical Trials of AI Interventions | [{'label': 'Viz LVO', 'slug': 'viz-ai-lvo-cnn', 'url': 'https://newscience.ac/methods/viz-ai-lvo-cnn'}, {'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}] | Nat Med | [PMID:32908284](https://europepmc.org/article/MED/32908284) |
-| 2022 | DECIDE-AI Early-Stage Live Clinical Evaluation Standard for AI Decision Support | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'BiomedGPT', 'slug': 'biomedgpt', 'url': 'https://newscience.ac/methods/biomedgpt'}] | Nat Med | [PMID:35585198](https://europepmc.org/article/MED/35585198) |
-| 2019 | PROBAST Risk-of-Bias & Applicability Audit Tool for Clinical Prediction Models | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}] | Ann Intern Med | [PMID:30596875](https://europepmc.org/article/MED/30596875) |
-| 2018 | Hospital-Site Shortcut & Generalization Collapse Audit in Chest X-Ray Deep Learning | [{'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}, {'label': 'BiomedCLIP', 'slug': 'biomedclip', 'url': 'https://newscience.ac/methods/biomedclip'}] | PLoS Med | [PMID:30399157](https://europepmc.org/article/MED/30399157) |
-| 2019 | DeepMind / Google Health Candid Audit of Clinical AI Translation Barriers | [{'label': 'Med-PaLM 2', 'slug': 'med-palm-2', 'url': 'https://newscience.ac/methods/med-palm-2'}, {'label': 'Flamingo-CXR', 'slug': 'flamingo-cxr', 'url': 'https://newscience.ac/methods/flamingo-cxr'}] | BMC Med | [PMID:31665002](https://europepmc.org/article/MED/31665002) |
+| Year | Study | Journal | PMID | DOI | Models of our list it tested |
+|---|---|---|---|---|---|
+| 2024 | PoseBusters: physical validity and generalisation of docking methods | Chem Sci | [38425520](https://europepmc.org/article/MED/38425520) | `10.1039/d3sc04185a` | DiffDock |
+| 2026 | CASP16 assessment of protein complex prediction | Proteins | [41170922](https://europepmc.org/article/MED/41170922) | `10.1002/prot.70068` | AlphaFold 3 |
+| 2026 | CASP16 assessment of nucleic acid structure prediction | Proteins | [41165252](https://europepmc.org/article/MED/41165252) | `10.1002/prot.70072` | AlphaFold 3 |
+| 2025 | FoldBench: benchmark of all-atom structure prediction | Nat Commun | [41345395](https://europepmc.org/article/MED/41345395) | `10.1038/s41467-025-67127-3` | AlphaFold 3; Boltz-1; Chai-1; Protenix |
+| 2026 | Evaluation of Boltz-2 structure and binding affinity prediction | J Chem Theory Comput | [42579383](https://europepmc.org/article/MED/42579383) | `10.1021/acs.jctc.6c01334` | Boltz-2 |
+| 2026 | Boltz-2 binding classification of virtual screening hits | J Chem Inf Model | [41592323](https://europepmc.org/article/MED/41592323) | `10.1021/acs.jcim.5c02630` | Boltz-2 |
+| 2026 | AlphaFold 3 and Boltz-2 on PROTAC and molecular glue complexes | Arch Pharm (Weinheim) | [41831109](https://europepmc.org/article/MED/41831109) | `10.1002/ardp.70225` | AlphaFold 3; Boltz-2 |
+| 2024 | AlphaFold 3 complexes for predicting mutation effects on binding | J Chem Inf Model | [39116039](https://europepmc.org/article/MED/39116039) | `10.1021/acs.jcim.4c00976` | AlphaFold 3 |
+| 2026 | OpenCRISPR-1 genome and prime editing compared with Cas9 | Genome Med | [42192532](https://europepmc.org/article/MED/42192532) | `10.1186/s13073-026-01682-2` | OpenCRISPR-1 |
+| 2025 | Deep learning versus simple baselines for perturbation prediction | Nat Methods | [40759747](https://europepmc.org/article/MED/40759747) | `10.1038/s41592-025-02772-6` | scGPT; Geneformer |
+| 2025 | Zero-shot evaluation of single-cell foundation models | Genome Biol | [40251685](https://europepmc.org/article/MED/40251685) | `10.1186/s13059-025-03574-x` | Geneformer; scGPT |
+| 2026 | Pretraining data size and diversity in single-cell foundation models | Nat Methods | [42265208](https://europepmc.org/article/MED/42265208) | `10.1038/s41592-026-03120-y` | others |
+| 2025 | BindCraft for generative design of peptide binders | ACS Chem Biol | [41251237](https://europepmc.org/article/MED/41251237) | `10.1021/acschembio.5c00774` | BindCraft |
+| 2024 | AlphaMissense performance by protein group and structural context | Sci Data | [38744964](https://europepmc.org/article/MED/38744964) | `10.1038/s41597-024-03327-8` | AlphaMissense |
+| 2024 | AlphaMissense and rare variant association with common disease | Eur J Hum Genet | [39097650](https://europepmc.org/article/MED/39097650) | `10.1038/s41431-024-01675-y` | AlphaMissense |
+| 2024 | Structural modelling of ion channels with AlphaFold2 and others | Channels (Austin) | [38445990](https://europepmc.org/article/MED/38445990) | `10.1080/19336950.2024.2325032` | AlphaFold 2; RoseTTAFold; ESMFold |
+| 2025 | Testing whether co-folding models learn protein-ligand physics | Nat Commun | [41053181](https://europepmc.org/article/MED/41053181) | `10.1038/s41467-025-63947-5` | AlphaFold 3; RoseTTAFold All-Atom |
+| 2026 | Open-source co-folding models on antibody-antigen complexes | mAbs | [43018143](https://europepmc.org/article/MED/43018143) | `10.1080/19420862.2026.2760737` | AlphaFold 3; Protenix; ESMFold |
+| 2026 | Benchmark of 10 deep learning RNA structure prediction methods | Nucleic Acids Res | [42635124](https://europepmc.org/article/MED/42635124) | `10.1093/nar/gkag813` | AlphaFold 3; Boltz-1 |
+| 2023 | Genomic deep learning models and personal transcriptome variation | Nat Genet | [38036790](https://europepmc.org/article/MED/38036790) | `10.1038/s41588-023-01574-w` | Enformer |
+| 2023 | Deep neural networks predicting personal gene expression from DNA | Nat Genet | [38036778](https://europepmc.org/article/MED/38036778) | `10.1038/s41588-023-01524-6` | Enformer |
+| 2021 | External validation of the Epic Sepsis Model (38,455 hospitalizations) | JAMA Intern Med | [34152373](https://europepmc.org/article/MED/34152373) | `10.1001/jamainternmed.2021.2626` | others |
+| 2024 | Randomized trial of LLM access and physician diagnostic reasoning | JAMA Netw Open | [39466245](https://europepmc.org/article/MED/39466245) | `10.1001/jamanetworkopen.2024.40969` | others |
+| 2025 | Randomized trial of GPT-4 assistance in clinical management reasoning | Nat Med | [39910272](https://europepmc.org/article/MED/39910272) | `10.1038/s41591-024-03456-y` | others |
+| 2023 | MASAI randomized trial of AI-supported mammography screening | Lancet Oncol | [37541274](https://europepmc.org/article/MED/37541274) | `10.1016/s1470-2045(23)00298-x` | MASAI Mammography AI |
+| 2025 | PRAIM observational study of AI in German mammography screening | Nat Med | [39775040](https://europepmc.org/article/MED/39775040) | `10.1038/s41591-024-03408-6` | others |
+| 2026 | Runs N' Poses: generalisation of protein-ligand cofolding | Nat Struct Mol Biol | [42103936](https://europepmc.org/article/MED/42103936) | `10.1038/s41594-026-01797-5` | AlphaFold 3; Boltz-1; Chai-1; Protenix |
+| 2024 | Demographic bias in computational pathology models | Nat Med | [38641744](https://europepmc.org/article/MED/38641744) | `10.1038/s41591-024-02885-z` | UNI |
+| 2021 | Site-specific signatures in digital histology deep learning | Nat Commun | [34285218](https://europepmc.org/article/MED/34285218) | `10.1038/s41467-021-24698-1` | others |
+| 2025 | Data-poisoning attacks on medical large language models | Nat Med | [39779928](https://europepmc.org/article/MED/39779928) | `10.1038/s41591-024-03445-1` | others |
+| 2024 | Large language models in simulated clinical decision-making | Nat Med | [38965432](https://europepmc.org/article/MED/38965432) | `10.1038/s41591-024-03097-1` | others |
+| 2025 | DeepSeek models on clinical decision support tasks | Nat Med | [40267970](https://europepmc.org/article/MED/40267970) | `10.1038/s41591-025-03727-2` | others |
+| 2019 | Racial bias in a population health management algorithm | Science | [31649194](https://europepmc.org/article/MED/31649194) | `10.1126/science.aax2342` | others |
+| 2021 | Underdiagnosis bias in chest X-ray AI | Nat Med | [34893776](https://europepmc.org/article/MED/34893776) | `10.1038/s41591-021-01595-0` | others |
+| 2023 | CASP15 assessment of protein-ligand complex prediction | Proteins | [37795762](https://europepmc.org/article/MED/37795762) | `10.1002/prot.26601` | others |
+| 2020 | Hidden stratification in medical imaging machine learning | Proc ACM Conf Health Inference Learn | [33196064](https://europepmc.org/article/MED/33196064) | `10.1145/3368555.3384468` | others |
+| 2020 | Systematic review of 232 COVID-19 prediction models | BMJ | [32265220](https://europepmc.org/article/MED/32265220) | `10.1136/bmj.m1328` | others |
+| 2020 | Systematic review of deep learning versus clinicians in imaging | BMJ | [32213531](https://europepmc.org/article/MED/32213531) | `10.1136/bmj.m689` | others |
+| 2018 | Generalisation of a chest X-ray pneumonia model across hospitals | PLoS Med | [30399157](https://europepmc.org/article/MED/30399157) | `10.1371/journal.pmed.1002683` | others |
 
-## 40 Head-to-Head Model Comparisons (Live Primary-Source Briefs)
+## More
 
-Every comparison pairs Europe PMC citations, commercial licensing, published benchmarks, documented failure modes, independent audits, and downstream therapeutic programs:
+- 40 model-against-model tables: `data/head_to_head_comparisons.csv`, and at https://newscience.ac/compare
+- Cite: [`10.5281/zenodo.25651927`](https://doi.org/10.5281/zenodo.25651927) (all versions)
+- The same list, kept current: https://newscience.ac/audits (`GET https://newscience.ac/api/v1/audits`)
+- What happened to drugs and methods after their papers: https://newscience.ac/after-the-paper
+- What AI did for each drug in human trials: https://newscience.ac/ai-designed-drugs (`10.5281/zenodo.25650586`)
 
-| Category | Comparison | Left License | Right License | Live Brief |
-|---|---|---|---|---|
-| Structure & Co-Folding | AlphaFold 3 vs Boltz-2 | `academic_open` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-3-vs-boltz-2) |
-| Structure & Co-Folding | AlphaFold 3 vs Boltz-1 | `academic_open` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-3-vs-boltz-1) |
-| Structure & Co-Folding | AlphaFold 3 vs Chai-1 | `academic_open` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-3-vs-chai-1) |
-| Structure & Co-Folding | AlphaFold 3 vs Protenix | `academic_open` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-3-vs-protenix) |
-| Structure & Co-Folding | AlphaFold 3 vs RoseTTAFold All-Atom | `academic_open` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-3-vs-rosettafold-all-atom) |
-| Structure & Co-Folding | Boltz-2 vs Chai-1 | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/boltz-2-vs-chai-1) |
-| Structure & Co-Folding | Boltz-2 vs Protenix | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/boltz-2-vs-protenix) |
-| Structure & Co-Folding | Boltz-2 vs Boltz-1 | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/boltz-2-vs-boltz-1) |
-| Structure & Co-Folding | AlphaFold 2 vs ESMFold | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-2-vs-esmfold) |
-| Structure & Co-Folding | AlphaFold 2 vs OpenFold | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/alphafold-2-vs-openfold) |
-| De Novo Protein & Binder Design | RFdiffusion vs BindCraft | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/rfdiffusion-vs-bindcraft) |
-| De Novo Protein & Binder Design | RFdiffusion2 vs RFdiffusion | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/rfdiffusion-2-vs-rfdiffusion) |
-| De Novo Protein & Binder Design | RFdiffusion3 vs RFdiffusion2 | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/rfdiffusion-3-vs-rfdiffusion-2) |
-| De Novo Protein & Binder Design | RFdiffusion vs Chroma | `open_weights` | `academic_open` | [Compare](https://newscience.ac/compare/rfdiffusion-vs-chroma) |
-| De Novo Protein & Binder Design | RFdiffusion vs BoltzGen (Universal All-Atom Binder Design) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/rfdiffusion-vs-boltzgen) |
-| De Novo Protein & Binder Design | BindCraft vs BoltzGen (Universal All-Atom Binder Design) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/bindcraft-vs-boltzgen) |
-| De Novo Protein & Binder Design | ProteinMPNN vs LigandMPNN | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/proteinmpnn-vs-ligandmpnn) |
-| De Novo Protein & Binder Design | ProteinMPNN vs ESM-IF1 (Inverse Folding) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/proteinmpnn-vs-esm-if1) |
-| Protein Language Models & Docking | ESM3 vs ESMFold | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/esm-3-vs-esmfold) |
-| Protein Language Models & Docking | ESM-1v (Zero-Shot Variant PLM) vs ProtTrans (ProtT5) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/esm-1v-vs-prottrans-prott5) |
-| Protein Language Models & Docking | Boltz-2 vs FEP+ & Active Learning | `open_weights` | `api_service` | [Compare](https://newscience.ac/compare/boltz-2-vs-fep-plus-active-learning) |
-| Protein Language Models & Docking | DiffDock vs GNINA 1.0 (CNN Molecular Docking) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/diffdock-vs-gnina) |
-| Protein Language Models & Docking | DiffDock vs SurfDock (Surface-Informed Diffusion Docking) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/diffdock-vs-surfdock) |
-| Protein Language Models & Docking | DiffDock vs DynamicBind (Induced-Fit Holo Pocket Diffusion) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/diffdock-vs-dynamicbind) |
-| Protein Language Models & Docking | DrugCLIP (Genome-Wide Contrastive Virtual Screening) vs DiffDock | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/drugclip-vs-diffdock) |
-| Single-Cell & Spatial Biology | scGPT vs Geneformer | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/scgpt-vs-geneformer) |
-| Single-Cell & Spatial Biology | scGPT vs scFoundation | `open_weights` | `academic_open` | [Compare](https://newscience.ac/compare/scgpt-vs-scfoundation) |
-| Single-Cell & Spatial Biology | scGPT vs UCE (Universal Cell Embeddings) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/scgpt-vs-uce-cell-embeddings) |
-| Single-Cell & Spatial Biology | scGPT vs scVI-tools | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/scgpt-vs-scvi-tools) |
-| Single-Cell & Spatial Biology | scGPT vs scPRINT (50M-Cell Gene Network Foundation Model) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/scgpt-vs-scprint) |
-| Single-Cell & Spatial Biology | Geneformer vs UCE (Universal Cell Embeddings) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/geneformer-vs-uce-cell-embeddings) |
-| Genomics & Variant Effect | Evo 2 vs Evo 1 | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/evo-2-vs-evo-1) |
-| Genomics & Variant Effect | Evo 2 vs Nucleotide Transformer | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/evo-2-vs-nucleotide-transformer) |
-| Genomics & Variant Effect | Evo 2 vs HyenaDNA (1M-Token Long-Range Genomic Foundation Model) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/evo-2-vs-hyenadna) |
-| Genomics & Variant Effect | Enformer vs Borzoi | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/enformer-vs-borzoi) |
-| Genomics & Variant Effect | AlphaMissense vs popEVE | `academic_open` | `open_weights` | [Compare](https://newscience.ac/compare/alphamissense-vs-popeve) |
-| Clinical AI & Pathology | Med-PaLM 2 (Medical Question-Answering LLM) vs AMIE (Articulate Medical Intelligence Explorer) | `proprietary_platform` | `proprietary_platform` | [Compare](https://newscience.ac/compare/med-palm-2-vs-amie-google-ddx) |
-| Clinical AI & Pathology | UNI (Computational Pathology FM) vs Virchow | `academic_open` | `academic_open` | [Compare](https://newscience.ac/compare/uni-pathology-vs-virchow) |
-| Clinical AI & Pathology | TITAN (Multimodal Whole-Slide Pathology Foundation Model) vs MUSK (Multimodal Vision-Language Foundation Model for Precision Oncology) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/titan-pathology-vs-musk-oncology-vlm) |
-| Clinical AI & Pathology | MedSAM (Universal Medical Image Segmentation) vs BiomedParse (Joint Biomedical Image Foundation Model) | `open_weights` | `open_weights` | [Compare](https://newscience.ac/compare/medsam-vs-biomedparse) |
-
-## Live MCP Server, Clinical Verifier & Companion Datasets
-
-- **Streamable HTTP MCP server (11 read-only tools, no auth):** `https://newscience.ac/api/mcp` (Official MCP Registry: `ac.newscience/clinical-evidence`, Glama: https://glama.ai/mcp/connectors/ac.newscience/clinical-evidence)
-- **Live ClinicalTrials.gov NCT & AI Attribution Verifier:** https://newscience.ac/verify (`GET https://newscience.ac/api/v1/verify-trial?q=NCT05938920`)
-- **Terminated & Stopped Clinical Trials Postmortem Registry (108 trials):** https://newscience.ac/terminated (`GET https://newscience.ac/api/v1/terminated`)
-- **Companion Dataset (141 AI-Linked Drugs in Human Trials, Zenodo DOI `10.5281/zenodo.25650586`):** https://github.com/founden-bot/ai-designed-drugs-clinical-evidence
-- **Posted Human Outcomes & Drug Modality SAE Benchmarks (414 Trials, 326 FDA Approvals):** https://doi.org/10.5281/zenodo.25657711 (live scoreboard: https://newscience.ac/outcomes)
-- **Automated Trial Alerts, Full 731-Program Dossiers & Institutional Feed:** https://newscience.ac/pricing
-
-## Cite
-
-> NewScience (2026). *Independent Third-Party Peer-Reviewed AI Biology Benchmark Audits (2018-2026)* (version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25651928
+License: CC BY 4.0.
