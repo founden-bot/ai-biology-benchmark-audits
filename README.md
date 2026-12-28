@@ -1,10 +1,14 @@
 # Independent Tests of AI Models for Biology and Medicine: Peer-Reviewed Studies, 2018 to 2026
 
-39 peer-reviewed studies in which others than the makers tested AI models for biology and medicine. Each row has the study's PubMed ID, DOI, journal and year, which models of our list it tested, and what came out, only as far as the abstract of the paper says it.
+40 peer-reviewed studies in which others than the makers tested AI models for biology and medicine. Each row has the study's PubMed ID, DOI, journal and year, which models of our list it tested, and what came out, only as far as the abstract of the paper says it.
+
+## Version 2.1.0 adds one study
+
+December 28, 2026: PRIME (`10.1186/s12864-026-12976-5`), a test by Los Alamos National Laboratory of ESM-2 and ESM-C on mutation sites kept out of training. Nothing else changed.
 
 ## Version 2.0.0 corrects version 1.0.0
 
-Please use this version. Version 1.0.0 listed 50 entries. On December 26, 2026 we compared every summary with the abstract of its paper and found that:
+Please use version 2.0.0 or later. Version 1.0.0 listed 50 entries. On December 26, 2026 we compared every summary with the abstract of its paper and found that:
 
 - summaries said more than the abstracts do, and one (DeepSeek, `10.1038/s41591-025-03727-2`) said the opposite. All of them are rewritten.
 - studies were listed under models they had not tested, some of them older than the model. A model is named now only where the study tested it.
@@ -59,6 +63,7 @@ python3 verify_audits.py             # every PubMed ID and DOI against Europe PM
 | 2021 | Underdiagnosis bias in chest X-ray AI | Nat Med | [34893776](https://europepmc.org/article/MED/34893776) | `10.1038/s41591-021-01595-0` | others |
 | 2023 | CASP15 assessment of protein-ligand complex prediction | Proteins | [37795762](https://europepmc.org/article/MED/37795762) | `10.1002/prot.26601` | others |
 | 2020 | Hidden stratification in medical imaging machine learning | Proc ACM Conf Health Inference Learn | [33196064](https://europepmc.org/article/MED/33196064) | `10.1145/3368555.3384468` | others |
+| 2026 | PRIME: protein language models on unseen mutation sites of the SARS-CoV-2 spike | BMC Genomics | [42215857](https://europepmc.org/article/MED/42215857) | `10.1186/s12864-026-12976-5` | others |
 | 2020 | Systematic review of 232 COVID-19 prediction models | BMJ | [32265220](https://europepmc.org/article/MED/32265220) | `10.1136/bmj.m1328` | others |
 | 2020 | Systematic review of deep learning versus clinicians in imaging | BMJ | [32213531](https://europepmc.org/article/MED/32213531) | `10.1136/bmj.m689` | others |
 | 2018 | Generalisation of a chest X-ray pneumonia model across hospitals | PLoS Med | [30399157](https://europepmc.org/article/MED/30399157) | `10.1371/journal.pmed.1002683` | others |
